@@ -8,17 +8,17 @@ export default function Reviews() {
     <Section>
       <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <FadeContent effect="focus" blur>
-          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-lime">
-            <span className="h-px w-8 bg-lime" /> Member verdict
+          <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-ice">
+            <span className="h-px w-8 bg-ice" /> Member verdict
           </p>
-          <p className="display text-[9rem] leading-none text-lime">{GYM.rating}</p>
+          <p className="display text-[9rem] leading-none text-brand">{GYM.rating}</p>
           <div className="mt-2 flex gap-1" aria-label={`${GYM.rating} out of 5 stars`}>
             {[0, 1, 2, 3, 4].map((i) => (
-              <Star key={i} size={22} className="fill-lime text-lime" />
+              <Star key={i} size={22} className="fill-brand text-brand" />
             ))}
           </div>
           <p className="mt-3 text-sm text-mute">{GYM.reviewCount} Google reviews</p>
-          <a href={GYM.mapsUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-bone hover:text-lime">
+          <a href={GYM.mapsUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-bone hover:text-ice">
             Read them on Google <ArrowUpRight size={16} />
           </a>
         </FadeContent>

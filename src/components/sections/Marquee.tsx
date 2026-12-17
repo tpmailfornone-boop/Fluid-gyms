@@ -3,7 +3,7 @@ import { useLite } from '@/hooks/useLite'
 
 const ScrollVelocity = lazy(() => import('@/components/ui/ScrollVelocity'))
 
-const ROWS = ['Strength · Cardio · Conditioning · Mobility ·', 'Lift heavy · Run far · Recover well ·']
+const ROWS = ['Strength · Cardio · Free weights · Conditioning ·', 'Open 6 AM – 11 PM · Six days a week · Lajpat Nagar II ·']
 
 /** Compositor-only CSS marquee (transform animation) for lite mode. */
 function CssRow({ text, reverse }: { text: string; reverse?: boolean }) {

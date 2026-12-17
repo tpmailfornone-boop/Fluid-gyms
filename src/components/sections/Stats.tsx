@@ -16,7 +16,7 @@ export default function Stats() {
         {STATS.map((s) => (
           <div key={s.label} className="bg-surface px-6 py-10 text-center">
             <dt className="order-2 mt-2 text-xs font-bold uppercase tracking-[0.2em] text-mute">{s.label}</dt>
-            <dd className="display text-6xl text-lime md:text-8xl">
+            <dd className="display text-6xl text-brand md:text-8xl">
               <CountUp to={s.to} decimals={s.decimals} suffix={s.suffix} duration={2} />
             </dd>
           </div>

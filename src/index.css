@@ -29,14 +29,15 @@
 }
 
 @theme {
-  --color-ink: #07080a;
-  --color-surface: #0e1013;
-  --color-surface-2: #14171b;
-  --color-line: #23272d;
-  --color-lime: #c6ff00;
-  --color-ember: #ff5a1f;
-  --color-bone: #f4f5f0;
-  --color-mute: #8a8f98;
+  --color-ink: #05070c;
+  --color-surface: #0a0f18;
+  --color-surface-2: #0f1623;
+  --color-line: #243044;
+  --color-brand: #2f6bff;
+  --color-ice: #8bd3ff;
+  --color-flame: #f04438;
+  --color-bone: #f4f7fb;
+  --color-mute: #9aa6b8;
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-body: 'Manrope', system-ui, sans-serif;
 }
@@ -60,8 +61,13 @@ body {
 }
 
 ::selection {
-  background: var(--color-lime);
-  color: var(--color-ink);
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 3px;
 }
 
 .display {
@@ -70,6 +76,27 @@ body {
   letter-spacing: -0.01em;
   line-height: 0.92;
   font-weight: 800;
+  text-wrap: balance;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-zoom img {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.photo-zoom:hover img {
+  transform: scale(1.04);
+}
+
+/* Sticky mobile action bar clears the iPhone home indicator. */
+.cta-bar {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .grain::after {
@@ -126,7 +153,7 @@ body {
   text-transform: uppercase;
   line-height: 1;
   font-size: clamp(4rem, 18vw, 16rem);
-  color: rgba(244, 245, 240, 0.06);
+  color: rgba(244, 247, 251, 0.055);
   user-select: none;
 }
 .footer-mark::before {
@@ -134,5 +161,5 @@ body {
 }
 .footer-mark::after {
   content: ".";
-  color: rgba(198, 255, 0, 0.35);
+  color: rgba(47, 107, 255, 0.5);
 }
