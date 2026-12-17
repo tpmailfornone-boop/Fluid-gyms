@@ -42,8 +42,12 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+}
+
+/* Native smooth scroll only when Lenis is not driving the page (touch / reduced motion keep native). */
+html:not(.lenis) {
+  scroll-behavior: smooth;
 }
 
 body {

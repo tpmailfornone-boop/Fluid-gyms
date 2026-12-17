@@ -5,6 +5,7 @@ import Hero from '@/components/sections/Hero'
 import Marquee from '@/components/sections/Marquee'
 import Navbar from '@/components/sections/Navbar'
 import { useIdle } from '@/hooks/useIdle'
+import { useLenis } from '@/hooks/useLenis'
 import { useLite } from '@/hooks/useLite'
 import { useScrollRefresh } from '@/hooks/useScrollRefresh'
 
@@ -27,6 +28,8 @@ function Sparks({ children }: { children: ReactNode }) {
 export default function App() {
   useScrollRefresh()
   const ready = useIdle()
+  const lite = useLite()
+  useLenis(!lite)
 
   return (
     <Sparks>
