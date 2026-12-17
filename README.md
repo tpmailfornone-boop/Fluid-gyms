@@ -3,6 +3,8 @@
 A working concept page for **FLUID Active Fitness (FLUID Gym)**, Lajpat Nagar II, New Delhi.
 Built with Vite, React 19, TypeScript, Tailwind CSS v4 and React Bits components.
 
+**Live:** https://fluid-gyms.vercel.app/
+
 ![Desktop preview](docs/preview-desktop.jpg)
 
 ![Mobile preview](docs/preview-mobile.jpg)

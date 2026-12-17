@@ -43,7 +43,7 @@ Everything else is already wired. The photos go in `public/photos/`, the rest go
 
 ## Send-ready message
 
-> Sir, I rebuilt the FLUID Lajpat Nagar page using your actual gym — your photos, your logo and colours, your Google rating and hours. It also has a free-trial form that sends the lead straight to your WhatsApp, and a small owner view so you can see every enquiry. Open it on your phone: [link]. If you like the direction, I need 10 minutes of your time for the real photos and membership rates.
+> Sir, I rebuilt the FLUID Lajpat Nagar page using your actual gym — your photos, your logo and colours, your Google rating and hours. It also has a free-trial form that sends the lead straight to your WhatsApp, and a small owner view so you can see every enquiry. Open it on your phone: https://fluid-gyms.vercel.app/ — if you like the direction, I need 10 minutes of your time for the real photos and membership rates.
 
 ## What not to oversell
 
