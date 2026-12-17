@@ -1,25 +1,41 @@
+import { useState } from 'react'
 import { MapPin, MessageCircle, Phone } from 'lucide-react'
 import FadeContent from '@/components/ui/FadeContent'
 import { GYM, HOURS } from '@/data/gym'
+import { useLite } from '@/hooks/useLite'
 import { useOpenNow } from '@/hooks/useOpenNow'
 import { Heading, Section } from './shared'
 
 export default function Visit() {
   const { open, label } = useOpenNow()
+  const lite = useLite()
+  const [mapOn, setMapOn] = useState(false)
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Kolkata' })
 
   return (
     <Section id="visit">
       <Heading eyebrow="Visit" title={<>Come <span className="text-lime">train</span>.</>} lead="Walk in, say hi, and look around before you commit." />
       <FadeContent effect="fade" className="grid gap-5 lg:grid-cols-[3fr_2fr]">
-        <div className="min-h-[360px] overflow-hidden rounded-3xl border border-line">
-          <iframe
+        <div className="min-h-[300px] overflow-hidden lg:min-h-[360px] rounded-3xl border border-line">
+          {lite && !mapOn ? (
+            <button
+              type="button"
+              onClick={() => setMapOn(true)}
+              className="flex h-full min-h-[300px] w-full flex-col items-center justify-center gap-3 bg-[radial-gradient(60%_60%_at_50%_40%,rgba(198,255,0,0.14),transparent_70%)] bg-surface p-6 text-center"
+            >
+              <MapPin size={32} className="text-lime" />
+              <span className="display text-3xl">Tap to load map</span>
+              <span className="text-xs text-mute">Saves data until you need it</span>
+            </button>
+          ) : (
+            <iframe
             title="FLUID Gym on Google Maps"
             src={GYM.mapsEmbed}
             className="map-frame h-full min-h-[360px] w-full"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
+          )}
         </div>
         <div className="flex flex-col gap-5 rounded-3xl border border-line bg-surface p-7">
           <div className="flex gap-3">

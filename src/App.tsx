@@ -1,36 +1,57 @@
+import { lazy, Suspense, type ReactNode } from 'react'
 import ClickSpark from '@/components/ui/ClickSpark'
-import Facilities from '@/components/sections/Facilities'
-import Footer from '@/components/sections/Footer'
 import FloatingWhatsApp from '@/components/sections/FloatingWhatsApp'
 import Hero from '@/components/sections/Hero'
 import Marquee from '@/components/sections/Marquee'
 import Navbar from '@/components/sections/Navbar'
-import Plans from '@/components/sections/Plans'
-import Programs from '@/components/sections/Programs'
-import Reviews from '@/components/sections/Reviews'
-import Stats from '@/components/sections/Stats'
-import Trainers from '@/components/sections/Trainers'
-import Visit from '@/components/sections/Visit'
+import { useIdle } from '@/hooks/useIdle'
+import { useLite } from '@/hooks/useLite'
 import { useScrollRefresh } from '@/hooks/useScrollRefresh'
+
+// Everything below the hero is split into separate chunks and loaded once the page is idle.
+const Stats = lazy(() => import('@/components/sections/Stats'))
+const Facilities = lazy(() => import('@/components/sections/Facilities'))
+const Programs = lazy(() => import('@/components/sections/Programs'))
+const Plans = lazy(() => import('@/components/sections/Plans'))
+const Trainers = lazy(() => import('@/components/sections/Trainers'))
+const Reviews = lazy(() => import('@/components/sections/Reviews'))
+const Visit = lazy(() => import('@/components/sections/Visit'))
+const Footer = lazy(() => import('@/components/sections/Footer'))
+
+function Sparks({ children }: { children: ReactNode }) {
+  const lite = useLite()
+  // Click-spark canvas is a desktop flourish; skip it on touch devices.
+  return lite ? <>{children}</> : <ClickSpark sparkColor={['#c6ff00', '#ff5a1f']}>{children}</ClickSpark>
+}
 
 export default function App() {
   useScrollRefresh()
+  const ready = useIdle()
+
   return (
-    <ClickSpark sparkColor={['#c6ff00', '#ff5a1f']}>
+    <Sparks>
       <Navbar />
       <main>
         <Hero />
         <Marquee />
-        <Stats />
-        <Facilities />
-        <Programs />
-        <Plans />
-        <Trainers />
-        <Reviews />
-        <Visit />
+        {ready && (
+          <Suspense fallback={null}>
+            <Stats />
+            <Facilities />
+            <Programs />
+            <Plans />
+            <Trainers />
+            <Reviews />
+            <Visit />
+          </Suspense>
+        )}
       </main>
-      <Footer />
+      {ready && (
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+      )}
       <FloatingWhatsApp />
-    </ClickSpark>
+    </Sparks>
   )
 }

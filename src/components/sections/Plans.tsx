@@ -1,8 +1,7 @@
 import { Check } from 'lucide-react'
 import FadeContent from '@/components/ui/FadeContent'
-import SpotlightCard from '@/components/ui/SpotlightCard'
 import { GYM, PLANS } from '@/data/gym'
-import { Heading, Section, Tag } from './shared'
+import { Card, Heading, Section, Tag } from './shared'
 
 export default function Plans() {
   return (
@@ -13,7 +12,7 @@ export default function Plans() {
       </div>
       <FadeContent effect="fade" stagger={0.12} duration={0.8} className="grid items-stretch gap-5 lg:grid-cols-3">
         {PLANS.map((plan) => (
-          <SpotlightCard
+          <Card
             key={plan.name}
             spotlightColor={plan.featured ? 'rgba(198,255,0,0.3)' : 'rgba(255,90,31,0.2)'}
             className={`relative flex h-full flex-col rounded-3xl border p-8 ${plan.featured ? 'border-lime bg-surface-2' : 'border-line bg-surface'}`}
@@ -44,7 +43,7 @@ export default function Plans() {
             >
               Enquire on WhatsApp
             </a>
-          </SpotlightCard>
+          </Card>
         ))}
       </FadeContent>
     </Section>
