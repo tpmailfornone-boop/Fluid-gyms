@@ -27,15 +27,14 @@ export default function Plans() {
             <h3 className="display text-3xl md:text-4xl">How long do you want to train?</h3>
             <p className="mt-2 text-sm text-mute">Pick a duration. We will send the exact rate on WhatsApp.</p>
 
-            <div className="mt-7 space-y-3" role="radiogroup" aria-label="Membership duration">
+            <div className="mt-7 space-y-3" role="group" aria-label="Membership duration">
               {PLANS.map((p, i) => {
                 const active = i === selected
                 return (
                   <button
                     key={p.name}
                     type="button"
-                    role="radio"
-                    aria-checked={active}
+                    aria-pressed={active}
                     onClick={() => setSelected(i)}
                     className={`flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-left transition-colors ${
                       active
@@ -56,7 +55,7 @@ export default function Plans() {
                         <span className="text-xs text-mute">{NOTES[i]}</span>
                       </span>
                     </span>
-                    <span className="text-xs font-semibold text-mute">{p.per}</span>
+                    <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-mute">{p.per}</span>
                   </button>
                 )
               })}
@@ -68,7 +67,7 @@ export default function Plans() {
           </div>
 
           <div className="border-t border-line bg-surface-2 p-6 md:p-10 lg:border-l lg:border-t-0">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-ice">Your plan</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-ice">Your plan</p>
             <h4 className="display mt-2 text-3xl">{plan.name} membership</h4>
 
             <ul className="mt-6 space-y-3">
@@ -81,7 +80,7 @@ export default function Plans() {
             </ul>
 
             <div className="mt-7 rounded-2xl border border-brand/30 bg-brand/10 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ice">Current rate</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ice">Current rate</p>
               <p className="mt-1 text-sm text-bone/80">
                 Sent on WhatsApp with the current offer — no outdated prices on the page.
               </p>

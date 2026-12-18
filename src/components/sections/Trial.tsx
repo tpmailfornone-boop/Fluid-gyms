@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight, Check, CheckCircle2, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import { GYM, waLink } from '@/data/gym'
 import { normalisePhone, saveLead } from '@/lib/leads'
@@ -13,6 +13,14 @@ export default function Trial() {
   const [time, setTime] = useState<string>(TIMES[2])
   const [error, setError] = useState('')
   const [done, setDone] = useState<{ href: string; firstName: string } | null>(null)
+
+  const doneRef = useRef<HTMLDivElement>(null)
+
+  // The confirmation is much shorter than the form, so on phones it lands above the screen.
+  useEffect(() => {
+    const panel = doneRef.current
+    if (done && panel && panel.getBoundingClientRect().top < 64) panel.scrollIntoView({ block: 'start' })
+  }, [done])
 
   function submit(e: FormEvent) {
     e.preventDefault()
@@ -50,7 +58,7 @@ export default function Trial() {
             'radial-gradient(50% 60% at 8% 20%, rgba(47,107,255,0.16), transparent 70%), radial-gradient(40% 50% at 92% 80%, rgba(240,68,56,0.1), transparent 70%)',
         }}
       />
-      <div className="relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-24">
+      <div className="relative mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-24">
         <div className="max-w-2xl">
           <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-ice">
             <span className="h-px w-8 bg-ice" /> Free trial
@@ -90,7 +98,7 @@ export default function Trial() {
 
           <div className="order-1 rounded-3xl border border-line bg-ink/70 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur md:p-8 lg:order-2">
             {done ? (
-              <div className="flex h-full flex-col justify-center py-4 text-center">
+              <div ref={doneRef} className="flex h-full flex-col justify-center py-4 text-center">
                 <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand/15 text-brand">
                   <CheckCircle2 size={34} />
                 </span>
@@ -131,7 +139,7 @@ export default function Trial() {
               <form onSubmit={submit} noValidate>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="display text-3xl md:text-4xl">Claim your free trial</h3>
-                  <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-ice">
+                  <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-ice">
                     <ShieldCheck size={12} /> No spam
                   </span>
                 </div>
@@ -144,7 +152,7 @@ export default function Trial() {
                       onChange={(e) => setName(e.target.value)}
                       autoComplete="name"
                       placeholder="e.g. Rohan"
-                      className="w-full rounded-xl border border-line bg-surface px-4 py-3.5 text-sm text-bone placeholder:text-mute/50 focus:border-brand focus:outline-none"
+                      className="w-full rounded-xl border border-line bg-surface px-4 py-3.5 text-base text-bone placeholder:text-mute/50 focus:border-brand focus:outline-none lg:text-sm"
                     />
                   </label>
 
@@ -155,10 +163,11 @@ export default function Trial() {
                       <input
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        inputMode="numeric"
+                        type="tel"
+                        inputMode="tel"
                         autoComplete="tel-national"
                         placeholder="98765 43210"
-                        className="w-full bg-transparent px-3 py-3.5 text-sm text-bone placeholder:text-mute/50 focus:outline-none"
+                        className="w-full bg-transparent px-3 py-3.5 text-base text-bone placeholder:text-mute/50 focus:outline-none lg:text-sm"
                       />
                     </div>
                   </label>
@@ -172,7 +181,7 @@ export default function Trial() {
                           type="button"
                           onClick={() => setGoal(g)}
                           aria-pressed={goal === g}
-                          className={`rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+                          className={`rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors ${
                             goal === g
                               ? 'border-brand bg-brand/15 text-ice'
                               : 'border-line bg-surface text-bone/70 hover:border-mute/60'
@@ -193,7 +202,7 @@ export default function Trial() {
                           type="button"
                           onClick={() => setTime(t)}
                           aria-pressed={time === t}
-                          className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                          className={`rounded-xl border px-3 py-3 text-xs font-semibold transition-colors ${
                             time === t
                               ? 'border-brand bg-brand/15 text-ice'
                               : 'border-line bg-surface text-bone/70 hover:border-mute/60'

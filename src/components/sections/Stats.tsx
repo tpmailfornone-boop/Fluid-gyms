@@ -11,12 +11,12 @@ const STATS = [
 
 export default function Stats() {
   return (
-    <Section className="!py-16 md:!py-20">
+    <Section className="!py-10 md:!py-20">
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
         {STATS.map((s) => (
-          <div key={s.label} className="bg-surface px-6 py-10 text-center">
+          <div key={s.label} className="flex flex-col bg-surface px-3 py-7 text-center md:px-6 md:py-10">
             <dt className="order-2 mt-2 text-xs font-bold uppercase tracking-[0.2em] text-mute">{s.label}</dt>
-            <dd className="display text-6xl text-brand md:text-8xl">
+            <dd className="display whitespace-nowrap text-5xl text-brand md:text-6xl lg:text-8xl">
               <CountUp to={s.to} decimals={s.decimals} suffix={s.suffix} duration={2} />
             </dd>
           </div>

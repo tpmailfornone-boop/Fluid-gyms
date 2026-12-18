@@ -33,7 +33,7 @@
   --color-surface: #0a0f18;
   --color-surface-2: #0f1623;
   --color-line: #243044;
-  --color-brand: #2f6bff;
+  --color-brand: #2d68fa;
   --color-ice: #8bd3ff;
   --color-flame: #f04438;
   --color-bone: #f4f7fb;
@@ -97,6 +97,11 @@ body {
 /* Sticky mobile action bar clears the iPhone home indicator. */
 .cta-bar {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Keep the action bar from covering the form while the keyboard is open. */
+body:has(input:focus) .cta-bar {
+  display: none;
 }
 
 .grain::after {

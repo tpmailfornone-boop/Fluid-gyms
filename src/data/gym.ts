@@ -32,7 +32,7 @@ export function waLink(message: string): string {
 }
 
 export const WHATSAPP_TRIAL = waLink(
-  "Hi FLUID Gym, I'd like to book a free trial. My name is ____ and I'd prefer ____ (morning/evening).",
+  "Hi FLUID Gym, I'd like to book a free trial. Which timings are available?",
 )
 
 export const HOURS = [

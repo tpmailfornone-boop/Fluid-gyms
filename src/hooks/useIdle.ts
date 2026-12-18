@@ -1,12 +1,17 @@
-import { useEffect, useState } from 'react'
+import { startTransition, useEffect, useState } from 'react'
 
 /** Becomes true once the browser is idle, the user interacts, or the URL targets a section. */
-export function useIdle(timeout = 1200): boolean {
+export function useIdle(preload: () => void, timeout = 1200): boolean {
   const [ready, setReady] = useState(() => window.location.hash.length > 1)
 
   useEffect(() => {
     if (ready) return
-    const go = () => setReady(true)
+    // A transition lets React render the sections in slices, so taps stay responsive meanwhile.
+    // Fetch everything first, in parallel: a transition would otherwise request one chunk at a time.
+    const go = () => {
+      preload()
+      startTransition(() => setReady(true))
+    }
     const hasIdle = typeof window.requestIdleCallback === 'function'
     const handle = hasIdle ? window.requestIdleCallback(go, { timeout }) : window.setTimeout(go, 400)
     window.addEventListener('scroll', go, { once: true, passive: true })
@@ -17,7 +22,7 @@ export function useIdle(timeout = 1200): boolean {
       window.removeEventListener('scroll', go)
       window.removeEventListener('touchstart', go)
     }
-  }, [ready, timeout])
+  }, [ready, preload, timeout])
 
   return ready
 }

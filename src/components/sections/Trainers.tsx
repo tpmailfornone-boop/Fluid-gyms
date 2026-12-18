@@ -54,7 +54,7 @@ export default function Trainers() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-ice">On the floor</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.25em] text-ice">On the floor</p>
             <p className="display mt-2 max-w-xs text-3xl text-white md:text-4xl">Someone is always within reach.</p>
             <p className="mt-3 max-w-sm text-xs leading-relaxed text-bone/65">
               Machine setup, a spot, or a second opinion on your form — just ask.

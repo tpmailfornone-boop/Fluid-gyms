@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Download, Inbox, Trash2, X } from 'lucide-react'
-import { clearLeads, leadsToCsv, loadLeads, type Lead } from '@/lib/leads'
+import { clearLeads, LEADS_EVENT, leadsToCsv, loadLeads, type Lead } from '@/lib/leads'
 
 function fmt(iso: string): string {
   try {
@@ -14,6 +14,16 @@ export default function LeadInbox() {
   const [open, setOpen] = useState(true)
   const [leads, setLeads] = useState<Lead[]>(() => loadLeads())
 
+  useEffect(() => {
+    const reload = () => setLeads(loadLeads())
+    window.addEventListener(LEADS_EVENT, reload)
+    window.addEventListener('storage', reload) // submitted from another tab
+    return () => {
+      window.removeEventListener(LEADS_EVENT, reload)
+      window.removeEventListener('storage', reload)
+    }
+  }, [])
+
   function download() {
     const blob = new Blob([leadsToCsv(leads)], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)
@@ -25,6 +35,7 @@ export default function LeadInbox() {
   }
 
   function reset() {
+    if (!window.confirm('Delete all leads saved on this device?')) return
     clearLeads()
     setLeads([])
   }
@@ -33,13 +44,10 @@ export default function LeadInbox() {
     return (
       <button
         type="button"
-        onClick={() => {
-          setLeads(loadLeads())
-          setOpen(true)
-        }}
+        onClick={() => setOpen(true)}
         className="fixed bottom-24 left-4 z-[60] flex items-center gap-2 rounded-full border border-brand/40 bg-ink/95 px-4 py-2.5 text-xs font-bold text-ice shadow-xl backdrop-blur lg:bottom-6"
       >
-        <Inbox size={14} /> Leads ({loadLeads().length})
+        <Inbox size={14} /> Leads ({leads.length})
       </button>
     )
   }
@@ -48,7 +56,7 @@ export default function LeadInbox() {
     <aside className="fixed bottom-24 right-3 z-[60] flex max-h-[70vh] w-[min(94vw,400px)] flex-col overflow-hidden rounded-2xl border border-brand/35 bg-ink/97 shadow-[0_24px_80px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:bottom-6">
       <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
         <div>
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-ice">Owner preview</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-ice">Owner preview</p>
           <h2 className="mt-0.5 text-sm font-bold text-bone">
             Leads captured on this device <span className="text-mute">· {leads.length}</span>
           </h2>
@@ -76,7 +84,7 @@ export default function LeadInbox() {
                 <p className="mt-1 text-[11px] text-mute">
                   {lead.goal} · {lead.time}
                 </p>
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-mute/70">{fmt(lead.at)}</p>
+                <p className="mt-1 text-[11px] uppercase tracking-wider text-mute/70">{fmt(lead.at)}</p>
               </li>
             ))}
           </ul>
@@ -101,7 +109,7 @@ export default function LeadInbox() {
           <Trash2 size={13} /> Clear
         </button>
       </footer>
-      <p className="border-t border-line px-4 py-2 text-[10px] leading-relaxed text-mute/70">
+      <p className="border-t border-line px-4 py-2 text-[11px] leading-relaxed text-mute/70">
         Demo inbox stored in this browser. In production, point the form at a Google Sheet, email or CRM.
       </p>
     </aside>

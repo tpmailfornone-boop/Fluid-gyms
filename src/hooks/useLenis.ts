@@ -26,8 +26,8 @@ export function useLenis(enabled: boolean) {
         wheelMultiplier: 1,
         smoothWheel: true,
         autoRaf: false,
-        // Offset lands section headings just below the fixed navbar (section padding is included).
-        anchors: { offset: 130 },
+        // Offset lands each section's small label just below the fixed navbar (section padding is included).
+        anchors: { offset: 100 },
       })
 
       lenis.on('scroll', ScrollTrigger.update)

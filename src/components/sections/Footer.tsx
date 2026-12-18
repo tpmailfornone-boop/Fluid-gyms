@@ -19,7 +19,7 @@ export default function Footer() {
           </div>
 
           <div className="text-sm">
-            <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.22em] text-mute">Find us</p>
+            <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.22em] text-mute">Find us</p>
             <p className="flex items-start gap-2 leading-relaxed text-bone/75">
               <MapPin size={15} className="mt-1 shrink-0 text-brand" />
               {GYM.address}
@@ -38,7 +38,7 @@ export default function Footer() {
           </div>
 
           <div className="text-sm">
-            <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.22em] text-mute">Hours</p>
+            <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.22em] text-mute">Hours</p>
             <p className="text-bone/75">Mon–Sat</p>
             <p className="font-bold text-bone">6 AM – 11 PM</p>
             <p className="mt-2 text-bone/75">Sunday</p>

@@ -28,12 +28,12 @@ function StaticGrid() {
       {PROGRAMS.map((p, i) => {
         const Icon = ICONS[i]
         return (
-          <li key={p.title} className={`rounded-3xl border border-line bg-surface-2 p-6 ${i === PROGRAMS.length - 1 ? 'sm:col-span-2' : ''}`}>
-            <div className="mb-8 flex items-center gap-2 text-xs font-semibold text-mute">
+          <li key={p.title} className={`rounded-2xl border border-line bg-surface-2 p-5 sm:rounded-3xl sm:p-6 ${i === PROGRAMS.length - 1 ? 'sm:col-span-2' : ''}`}>
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-mute sm:mb-8">
               <Icon size={20} className="text-brand" />
               {p.label}
             </div>
-            <h3 className="display text-3xl">{p.title}</h3>
+            <h3 className="display text-2xl sm:text-3xl">{p.title}</h3>
             <p className="mt-2 text-sm text-mute">{p.description}</p>
           </li>
         )

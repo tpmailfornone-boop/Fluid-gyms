@@ -5,7 +5,7 @@ import { useLite } from '@/hooks/useLite'
 
 export function Section({ id, children, className = '' }: { id?: string; children: ReactNode; className?: string }) {
   return (
-    <section id={id} className={`relative mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-24 ${className}`}>
+    <section id={id} className={`relative mx-auto w-full max-w-7xl px-5 py-12 md:px-8 md:py-24 ${className}`}>
       {children}
     </section>
   )
@@ -15,7 +15,7 @@ export function Heading({ eyebrow, title, lead }: { eyebrow: string; title: Reac
   const lite = useLite()
   return (
     <FadeContent effect={lite ? 'fade' : 'focus'} blur={!lite} duration={lite ? 0.6 : 0.9}>
-      <div className="mb-10 max-w-2xl md:mb-16">
+      <div className="mb-8 max-w-2xl md:mb-16">
         <p className="mb-4 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.25em] text-ice">
           <span className="h-px w-8 bg-ice" />
           {eyebrow}
@@ -29,7 +29,7 @@ export function Heading({ eyebrow, title, lead }: { eyebrow: string; title: Reac
 
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-full border border-flame/40 bg-flame/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-flame">
+    <span className="rounded-full border border-flame/40 bg-flame/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-flame">
       {children}
     </span>
   )
